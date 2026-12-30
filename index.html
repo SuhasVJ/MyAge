@@ -231,7 +231,7 @@
 
         let cursor = new Date(birth.getFullYear() + years, birth.getMonth(), Math.min(birth.getDate(), new Date(birth.getFullYear() + years, birth.getMonth() + 1, 0).getDate()));
         let months = (today.getFullYear() - cursor.getFullYear()) * 12 + today.getMonth() - cursor.getMonth();
-        if (today.getDate() < cursor.getDate()) months--;
+        if (today < addMonths(cursor, months)) months--;
         const monthAnchor = addMonths(cursor, months);
         const days = daysBetween(monthAnchor, today);
         const totalDays = daysBetween(birth, today);
