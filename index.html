@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Discover your exact age, generation, next birthday countdown and fun life facts with MyAge.">
+  <title>MyAge — Your life, in numbers</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #697386;
+      --line: #e8eaf0;
+      --surface: #ffffff;
+      --canvas: #f6f7fb;
+      --accent: #6957e8;
+      --accent-dark: #5140cd;
+      --mint: #dff8ef;
+      --shadow: 0 18px 55px rgba(29, 37, 65, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .site-header {
+      max-width: 1120px; margin: 0 auto; padding: 24px 24px 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 1.2rem; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px;
+      color: white; background: linear-gradient(135deg, #8878ff, #5945d7); box-shadow: 0 7px 18px #6957e844;
+    }
+    .header-note { color: var(--muted); font-size: .86rem; }
+    main { max-width: 1120px; margin: 0 auto; padding: 34px 24px 70px; }
+    .hero { text-align: center; margin: 10px auto 34px; max-width: 720px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
+      color: var(--accent-dark); background: #eeebff; border-radius: 999px; font-size: .76rem;
+      font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { margin: 16px 0 10px; font-size: clamp(2.45rem, 6vw, 4.35rem); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero p { margin: 0; color: var(--muted); font-size: 1.07rem; }
+    .app-grid { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); gap: 22px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+    .form-panel { padding: 28px; position: sticky; top: 18px; }
+    .panel-title { margin: 0 0 6px; font-size: 1.18rem; letter-spacing: -.025em; }
+    .panel-subtitle { margin: 0 0 24px; color: var(--muted); font-size: .9rem; }
+    label { display: block; margin-bottom: 9px; font-size: .86rem; font-weight: 750; }
+    input[type="date"] {
+      display: block; width: 100%; min-height: 54px; padding: 0 14px; border: 1.5px solid #dfe2eb;
+      border-radius: 12px; background: #fff; color: var(--ink); outline: none; transition: border .2s, box-shadow .2s;
+    }
+    input[type="date"]:focus { border-color: var(--accent); box-shadow: 0 0 0 4px #6957e81c; }
+    .primary-btn {
+      width: 100%; border: 0; border-radius: 12px; padding: 15px 18px; margin-top: 15px;
+      color: white; font-weight: 800; background: linear-gradient(105deg, #7968f3, #5846d6);
+      box-shadow: 0 9px 20px #6957e833; transition: transform .18s, box-shadow .18s;
+    }
+    .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 13px 25px #6957e844; }
+    .privacy { margin: 13px 0 0; color: #8b93a3; font-size: .76rem; text-align: center; }
+    .error { min-height: 21px; color: #c0394a; font-size: .82rem; margin: 7px 0 0; }
+    .result-panel { overflow: hidden; }
+    .result-top { padding: 27px 29px 22px; background: radial-gradient(circle at 92% 8%, #dcd7ff 0, transparent 30%), linear-gradient(125deg, #f4f1ff, #f7f9ff); }
+    .result-kicker { color: #6655d8; font-size: .76rem; text-transform: uppercase; font-weight: 850; letter-spacing: .1em; }
+    .age-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 5px 0 2px; }
+    .age-number { font-size: clamp(3.2rem, 8vw, 5.1rem); font-weight: 850; letter-spacing: -.075em; line-height: 1.08; color: #211b52; }
+    .age-label { color: #5c5b78; font-weight: 650; }
+    .exact-age { color: #6d7081; font-size: .91rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 22px 22px; }
+    .stat { padding: 13px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .stat strong { display: block; font-size: 1.28rem; letter-spacing: -.04em; }
+    .stat span { display: block; color: var(--muted); font-size: .75rem; margin-top: 2px; }
+    .generation-card { margin: 0 22px 22px; padding: 19px; border-radius: 16px; background: #f7f6ff; border: 1px solid #e9e5ff; }
+    .gen-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .gen-name { font-size: 1.35rem; font-weight: 850; letter-spacing: -.04em; }
+    .gen-years { color: #716a9c; font-size: .8rem; font-weight: 700; }
+    .gen-description { margin: 7px 0 13px; color: #64647a; font-size: .87rem; }
+    .timeline { height: 7px; background: #e7e4f7; border-radius: 999px; overflow: hidden; }
+    .timeline-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #8a7aff, #5846d6); transition: width .5s ease; }
+    .timeline-label { display: flex; justify-content: space-between; margin-top: 7px; color: #85829b; font-size: .7rem; }
+    .insight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 22px 22px; }
+    .insight { padding: 16px; border: 1px solid var(--line); border-radius: 15px; }
+    .insight-icon { font-size: 1.35rem; }
+    .insight h3 { margin: 6px 0 3px; font-size: .9rem; }
+    .insight p { margin: 0; color: var(--muted); font-size: .79rem; }
+    .actions { display: flex; gap: 10px; padding: 0 22px 24px; }
+    .secondary-btn { flex: 1; padding: 11px 12px; border: 1px solid #dedfeb; background: #fff; color: #4d4c64; border-radius: 10px; font-weight: 750; font-size: .83rem; }
+    .secondary-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 24px; }
+    .feature { padding: 19px; background: #fff; border: 1px solid var(--line); border-radius: 17px; }
+    .feature-icon { font-size: 1.35rem; }
+    .feature h3 { margin: 8px 0 4px; font-size: .92rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .8rem; }
+    footer { max-width: 1120px; padding: 0 24px 30px; margin: auto; text-align: center; color: #9299a7; font-size: .76rem; }
+    .hidden { display: none !important; }
+    @media (max-width: 780px) {
+      main { padding-top: 22px; }
+      .app-grid { grid-template-columns: 1fr; }
+      .form-panel { position: static; }
+      .features { grid-template-columns: 1fr; }
+      .header-note { display: none; }
+    }
+    @media (max-width: 430px) {
+      .site-header { padding: 17px 18px 8px; }
+      main { padding: 22px 15px 48px; }
+      .form-panel { padding: 22px; }
+      .result-top { padding: 23px 22px 18px; }
+      .stats-grid { gap: 7px; padding: 15px; }
+      .stat { padding: 10px 8px; }
+      .stat strong { font-size: 1.08rem; }
+      .generation-card { margin: 0 15px 15px; }
+      .insight-row { padding: 0 15px 15px; gap: 8px; }
+      .insight { padding: 12px; }
+      .actions { padding: 0 15px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark">✦</span> MyAge</div>
+    <div class="header-note">A little perspective on your time here.</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">✧ Your life, in numbers</span>
+      <h1>How old are <span>you, really?</span></h1>
+      <p>More than just a number. Discover your exact age, your generation, and a few fun facts about your journey.</p>
+    </section>
+
+    <section class="app-grid" aria-label="Age calculator">
+      <form class="panel form-panel" id="ageForm" novalidate>
+        <h2 class="panel-title">Start with your birthday</h2>
+        <p class="panel-subtitle">Enter your date of birth to reveal your age story.</p>
+        <label for="birthdate">Your date of birth</label>
+        <input id="birthdate" name="birthdate" type="date" required autocomplete="bday">
+        <p class="error" id="error" role="alert" aria-live="polite"></p>
+        <button class="primary-btn" type="submit">✨ Calculate my age</button>
+        <p class="privacy">🔒 Your birth date stays in your browser. Nothing is uploaded.</p>
+      </form>
+
+      <section class="panel result-panel hidden" id="results" aria-live="polite" aria-label="Your age results">
+        <div class="result-top">
+          <div class="result-kicker">Your age today</div>
+          <div class="age-line"><span class="age-number" id="years">—</span><span class="age-label">years old</span></div>
+          <div class="exact-age" id="exactAge">Your exact age will appear here.</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><strong id="months">—</strong><span>Months lived</span></div>
+          <div class="stat"><strong id="weeks">—</strong><span>Weeks lived</span></div>
+          <div class="stat"><strong id="days">—</strong><span>Days lived</span></div>
+        </div>
+        <div class="generation-card">
+          <div class="gen-row"><div><div class="result-kicker">Your generation</div><div class="gen-name" id="generation">—</div></div><div class="gen-years" id="genYears">—</div></div>
+          <p class="gen-description" id="genDescription"></p>
+          <div class="timeline" aria-label="Position within generation"><div class="timeline-fill" id="genProgress"></div></div>
+          <div class="timeline-label"><span>Generation begins</span><span>Generation ends</span></div>
+        </div>
+        <div class="insight-row">
+          <article class="insight"><div class="insight-icon">🎂</div><h3 id="birthdayTitle">Next birthday</h3><p id="birthdayText">—</p></article>
+          <article class="insight"><div class="insight-icon">🌟</div><h3>Your life in days</h3><p id="lifeFact">—</p></article>
+        </div>
+        <div class="actions">
+          <button class="secondary-btn" id="shareBtn" type="button">↗ Share my age</button>
+          <button class="secondary-btn" id="resetBtn" type="button">↻ Try another date</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="features" aria-label="About MyAge">
+      <article class="feature"><div class="feature-icon">🧭</div><h3>Generation decoded</h3><p>See where you fit, from Baby Boomers to Gen Alpha, with commonly used birth-year ranges.</p></article>
+      <article class="feature"><div class="feature-icon">⏳</div><h3>Time, made tangible</h3><p>Explore your age in years, months, weeks and days — all calculated from your birthday.</p></article>
+      <article class="feature"><div class="feature-icon">🎉</div><h3>Birthday countdown</h3><p>Find out how many days are left until your next trip around the sun.</p></article>
+    </section>
+  </main>
+
+  <footer>MyAge • A fun perspective on time. Generation labels are broad cultural categories, not exact science.</footer>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const form = $("ageForm");
+      const birthInput = $("birthdate");
+      const results = $("results");
+
+      const generations = [
+        { name: "Silent Generation", start: 1928, end: 1945, description: "Often associated with resilience and a formative era of major global change." },
+        { name: "Baby Boomer", start: 1946, end: 1964, description: "A generation shaped by post-war growth, television and social change." },
+        { name: "Generation X", start: 1965, end: 1980, description: "Often called the independent generation, growing up alongside rapid cultural and technological shifts." },
+        { name: "Millennial", start: 1981, end: 1996, description: "Came of age around the new millennium and the rise of the internet." },
+        { name: "Generation Z", start: 1997, end: 2012, description: "Digital natives who grew up with the internet, smartphones and social platforms." },
+        { name: "Generation Alpha", start: 2013, end: 2024, description: "The first generation growing up entirely in the 21st century, surrounded by connected technology." },
+        { name: "Generation Beta", start: 2025, end: 2039, description: "A proposed label for the generation growing up in an increasingly AI-shaped world." }
+      ];
+
+      const todayLocal = () => {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      };
+      const dateFromInput = (value) => {
+        const [year, month, day] = value.split("-").map(Number);
+        return new Date(year, month - 1, day);
+      };
+      const daysBetween = (a, b) => Math.round((b - a) / 86400000);
+      const addMonths = (date, amount) => {
+        const result = new Date(date.getFullYear(), date.getMonth() + amount, 1);
+        const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+        result.setDate(Math.min(date.getDate(), lastDay));
+        return result;
+      };
+      const generationFor = (year) => generations.find(g => year >= g.start && year <= g.end) ||
+        (year < 1928 ? { name: "Pre-Silent Generation", start: year, end: 1927, description: "Born before the commonly used Silent Generation range." } :
+        { name: "Next generation", start: 2040, end: 2054, description: "Your birth year is beyond the currently proposed generation ranges." });
+
+      function calculate(birth, today) {
+        let years = today.getFullYear() - birth.getFullYear();
+        let anniversary = new Date(today.getFullYear(), birth.getMonth(), Math.min(birth.getDate(), new Date(today.getFullYear(), birth.getMonth() + 1, 0).getDate()));
+        if (today < anniversary) years--;
+
+        let cursor = new Date(birth.getFullYear() + years, birth.getMonth(), Math.min(birth.getDate(), new Date(birth.getFullYear() + years, birth.getMonth() + 1, 0).getDate()));
+        let months = (today.getFullYear() - cursor.getFullYear()) * 12 + today.getMonth() - cursor.getMonth();
+        if (today.getDate() < cursor.getDate()) months--;
+        const monthAnchor = addMonths(cursor, months);
+        const days = daysBetween(monthAnchor, today);
+        const totalDays = daysBetween(birth, today);
+        const totalMonths = years * 12 + months;
+        return { years, months, days, totalDays, totalMonths, weeks: Math.floor(totalDays / 7) };
+      }
+
+      function nextBirthday(birth, today) {
+        let year = today.getFullYear();
+        const birthdayFor = (y) => new Date(y, birth.getMonth(), Math.min(birth.getDate(), new Date(y, birth.getMonth() + 1, 0).getDate()));
+        let next = birthdayFor(year);
+        if (next < today) next = birthdayFor(year + 1);
+        return { date: next, days: daysBetween(today, next) };
+      }
+
+      function formatDate(date) {
+        return new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long", year: "numeric" }).format(date);
+      }
+
+      function render(birth) {
+        const today = todayLocal();
+        const age = calculate(birth, today);
+        const gen = generationFor(birth.getFullYear());
+        const birthday = nextBirthday(birth, today);
+        const ordinal = (n) => {
+          const v = n % 100;
+          return n + (v >= 11 && v <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th"));
+        };
+
+        $("years").textContent = age.years.toLocaleString();
+        $("exactAge").textContent = age.months + " months and " + age.days + " days beyond your last birthday";
+        $("months").textContent = age.totalMonths.toLocaleString();
+        $("weeks").textContent = age.weeks.toLocaleString();
+        $("days").textContent = age.totalDays.toLocaleString();
+        $("generation").textContent = gen.name;
+        $("genYears").textContent = gen.start + "–" + gen.end;
+        $("genDescription").textContent = gen.description;
+        const progress = Math.max(0, Math.min(100, ((birth.getFullYear() - gen.start) / Math.max(1, gen.end - gen.start + 1)) * 100));
+        $("genProgress").style.width = progress + "%";
+        $("birthdayTitle").textContent = birthday.days === 0 ? "It's your birthday!" : "Next birthday";
+        $("birthdayText").textContent = birthday.days === 0 ? "Make today count. Happy birthday! 🎈" : birthday.days + " days to go — " + formatDate(birthday.date) + ".";
+        $("lifeFact").textContent = "That is " + age.totalDays.toLocaleString() + " sunrises. Keep making them count.";
+        results.classList.remove("hidden");
+        results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      // Prevent future dates and keep the date input in local calendar time.
+      const today = todayLocal();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      birthInput.max = yyyy + "-" + mm + "-" + dd;
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        $("error").textContent = "";
+        if (!birthInput.value) {
+          $("error").textContent = "Please choose your date of birth to continue.";
+          birthInput.focus();
+          return;
+        }
+        const birth = dateFromInput(birthInput.value);
+        if (Number.isNaN(birth.getTime()) || birth > today) {
+          $("error").textContent = "Please enter a valid date that is not in the future.";
+          return;
+        }
+        render(birth);
+      });
+
+      $("resetBtn").addEventListener("click", () => {
+        form.reset();
+        $("error").textContent = "";
+        results.classList.add("hidden");
+        birthInput.focus();
+      });
+
+      $("shareBtn").addEventListener("click", async () => {
+        const text = "MyAge says I'm " + $("years").textContent + " years old — " + $("generation").textContent + "! Find your age at " + location.href;
+        try {
+          if (navigator.share) await navigator.share({ title: "MyAge results", text });
+          else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            $("shareBtn").textContent = "✓ Copied!";
+            setTimeout(() => $("shareBtn").textContent = "↗ Share my age", 1800);
+          } else {
+            window.prompt("Copy your MyAge result:", text);
+          }
+        } catch (error) {
+          if (error && error.name !== "AbortError") window.prompt("Copy your MyAge result:", text);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
