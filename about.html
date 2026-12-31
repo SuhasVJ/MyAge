@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Learn about MyAge, a simple browser-based age calculator.">
+  <title>About MyAge | MyAge</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#697386;--line:#e8eaf0;--canvas:#f6f7fb;--accent:#6957e8}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:#5140cd}header,main,footer{max-width:900px;margin:auto;padding-left:24px;padding-right:24px}
+    header{padding-top:24px;padding-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-size:1.2rem;font-weight:850;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+    nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}nav a{text-decoration:none}
+    main{padding-top:28px;padding-bottom:55px}.content{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,42px)}
+    h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.05em;margin:0 0 10px}
+    h2{font-size:1.2rem;margin:28px 0 8px;letter-spacing:-.02em}p,li{color:#4f596b}
+    .updated{font-size:.85rem;color:var(--muted);margin:0 0 24px}.back{display:inline-block;margin-top:24px;text-decoration:none;font-weight:700}
+    footer{text-align:center;color:#9299a7;font-size:.8rem;padding-bottom:28px}
+    @media(max-width:560px){header{align-items:flex-start;gap:12px;flex-direction:column}nav{gap:12px}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="/">✦ MyAge</a><nav aria-label="Main navigation"><a href="/">Age calculator</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></header>
+  <main><article class="content">
+<h1>About MyAge</h1>
+<p class="updated">A little perspective on your time here.</p>
+<p>MyAge is a simple, free online age calculator designed to make your birthday more meaningful than a single number.</p>
+<h2>What you can do</h2>
+<ul>
+<li>Calculate your age in years, months and days.</li>
+<li>See an estimate of the total months, weeks and days you have lived.</li>
+<li>Explore a commonly used generation category based on your birth year.</li>
+<li>Check the countdown to your next birthday.</li>
+<li>Share your age result with others.</li>
+</ul>
+<h2>How it works</h2>
+<p>Enter your date of birth and MyAge calculates the result in your browser using calendar dates. Your birth date is not intentionally uploaded or stored by the calculator.</p>
+<h2>Our approach</h2>
+<p>We aim to keep MyAge easy to use, responsive on mobile and desktop, and clear about how its calculations work. Generation labels are broad cultural categories and may vary between sources; they are not scientific or official classifications.</p>
+<h2>Questions or feedback</h2>
+<p>We welcome corrections and suggestions. Please visit our <a href="/contact.html">Contact page</a>.</p>
+<a class="back" href="/">← Back to MyAge</a></article></main>
+  <footer>© <span id="year"></span> MyAge. All rights reserved.</footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
