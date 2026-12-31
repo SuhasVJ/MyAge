@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myage.co.in/sitemap.xml
